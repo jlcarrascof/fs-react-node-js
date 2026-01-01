@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  # Base de datos PostgreSQL
+  postgres:
+    image: postgres:15-alpine
+    container_name: breakingbad-db
+    environment:
+      POSTGRES_DB: breakingbad
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d  # ¡ESTO ES MÁGICO!
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # API de Breaking Bad (réplica exacta)
+  breakingbad-api:
+    image: node:18-alpine
+    container_name: breakingbad-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    working_dir: /app
+    environment:
+      NODE_ENV: production
+      CONNECTION_STRING: postgresql://postgres:postgres@postgres:5432/breakingbad
+      PORT: 8080
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./api-local:/app
+    command: >
+      sh -c "
+        npm install express pg cors &&
+        node server.js
+      "
+
+  # pgAdmin 4 (interfaz web para manejar la DB)
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: breakingbad-pgadmin
+    depends_on:
+      - postgres
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@breakingbad.com
+      PGADMIN_DEFAULT_PASSWORD: breakingbad
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  pgadmin_data:
