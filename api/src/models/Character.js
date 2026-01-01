@@ -10,6 +10,11 @@ module.exports = (sequelize) => {
         allowNull: false,
         primaryKey: true,
     },
+    char_id: {
+      type: DataTypes.INTEGER,
+      unique: true,              
+      allowNull: true,           
+    },
     name: {
         type: DataTypes.STRING,
         allowNull: false,
