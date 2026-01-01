@@ -42,5 +42,21 @@ services:
         node server.js
       "
 
+  # pgAdmin 4 (interfaz web para manejar la DB)
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: breakingbad-pgadmin
+    depends_on:
+      - postgres
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@breakingbad.com
+      PGADMIN_DEFAULT_PASSWORD: breakingbad
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    restart: unless-stopped
+
 volumes:
   postgres_data:
+  pgadmin_data:
