@@ -10,6 +10,11 @@ const router = Router();
 
 const getApiInfo = async() => {
     const apiUrl = await axios.get('http://localhost:8080/api/characters');
+    const apiInfo = await apiUrl.data.map(el => {
+        return {
+            
+        }
+    })
 }
 
 module.exports = router;
