@@ -21,7 +21,9 @@ const getApiInfo = async() => {
             birthday: el.birthday,
             appearance: el.appearance.map(el => el), 
         }
-    })
+    });
+
+    return apiInfo;
 }
 
 module.exports = router;
