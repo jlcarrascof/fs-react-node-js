@@ -9,7 +9,7 @@ const router = Router();
 // Ejemplo: router.use('/auth', authRouter);
 
 const getApiInfo = async() => {
-    const apiUrl = await axios.get();
+    const apiUrl = await axios.get('http://localhost:8080/api/characters');
 }
 
 module.exports = router;
