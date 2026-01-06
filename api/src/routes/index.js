@@ -12,7 +12,14 @@ const getApiInfo = async() => {
     const apiUrl = await axios.get('http://localhost:8080/api/characters');
     const apiInfo = await apiUrl.data.map(el => {
         return {
-            
+            name: el.name,
+            img: el.img,
+            nickname: el.nickname,
+            status: el.status,
+            id: el.char_id,
+            occupation: el.occupation.map(el => el),
+            birthday: el.birthday,
+            appearance: el.appearance.map(el => el), 
         }
     })
 }
