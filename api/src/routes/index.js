@@ -51,7 +51,12 @@ router.get('/characters', async (req, res) => {
     let charactersTotal = await getAllCharacters();
 
     if (name) {
-        let characterName = await charactersTotal.filter(el => el.name.includes(name) )
+        let characterName = await charactersTotal.filter(el => el.name.toLowerCase().includes(name.toLowerCase()));
+        characterName.length ? 
+        res.status(200).send(characterName) : 
+        res.status(404).send(`The character doesn't exist. I'm sorry!!`); 
+    } else {
+        res.status(200).send(charactersTotal);
     }
 })
 
