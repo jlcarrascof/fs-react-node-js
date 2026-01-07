@@ -2,7 +2,7 @@ const { Router } = require('express');
 // Importar todos los routers;
 // Ejemplo: const authRouter = require('./auth.js');
 const axios = require('axios');
-
+const { Occupation, Character } = require('../db')
 const router = Router();
 
 // Configurar los routers
@@ -45,5 +45,14 @@ const getAllCharacters = async () => {
 
     return infoTotal;
 }
+
+router.get('/characters', async (req, res) => {
+    const name = req.query.name;
+    let charactersTotal = await getAllCharacters();
+
+    if (name) {
+        let characterName = await charactersTotal.filter(el => el.name.includes(name) )
+    }
+})
 
 module.exports = router;
