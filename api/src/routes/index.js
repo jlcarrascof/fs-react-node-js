@@ -38,4 +38,12 @@ const getDbInfo = async () => {
     })
 }
 
+const getAllCharacters = async () => {
+    const apiInfo = await getApiInfo();
+    const dbInfo = await getDbInfo();
+    const infoTotal = apiInfo.concat(dbInfo);
+
+    return infoTotal;
+}
+
 module.exports = router;
