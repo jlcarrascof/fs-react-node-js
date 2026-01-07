@@ -26,4 +26,10 @@ const getApiInfo = async() => {
     return apiInfo;
 }
 
+const getDbInfo = async() => {
+    return await Character.findAll({ 
+        
+    })
+}
+
 module.exports = router;
