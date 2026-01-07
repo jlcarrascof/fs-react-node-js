@@ -8,7 +8,7 @@ const router = Router();
 // Configurar los routers
 // Ejemplo: router.use('/auth', authRouter);
 
-const getApiInfo = async() => {
+const getApiInfo = async () => {
     const apiUrl = await axios.get('http://localhost:8080/api/characters');
     const apiInfo = await apiUrl.data.map(el => {
         return {
@@ -26,9 +26,15 @@ const getApiInfo = async() => {
     return apiInfo;
 }
 
-const getDbInfo = async() => {
+const getDbInfo = async () => {
     return await Character.findAll({ 
-        
+        include: {
+            model: Occupation,
+            attributes: ['name'],
+            through: {
+                attributes: [],
+            },
+        }    
     })
 }
 
